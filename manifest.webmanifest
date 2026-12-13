@@ -1,7 +1,7 @@
 {
-  "name": "e-Verifikasi Kelas Blok",
-  "short_name": "Verifikasi Blok",
-  "description": "Verifikasi kelas blok perkebunan kelapa sawit PT BNA1",
+  "name": "DIVA · Verifikasi Kelas Blok",
+  "short_name": "DIVA",
+  "description": "DIVA (Digital Inspection & Verification App) — verifikasi kelas blok perkebunan kelapa sawit PT BNA1",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
