@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DIVA · Verifikasi Kelas Blok</title>
+<title>DIVA</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script src="supabase-js.js"></script>
 <meta name="theme-color" content="#1F7A4D">
@@ -522,7 +522,7 @@ se.paths.forEach(function(p){var bad=[];pts(p).forEach(function(k,i){var n=K.fil
 if(bad.length)ph.push('<div style="margin:8px 0"><b>Baris '+p.baris+'</b> · pokok no: '+bad.join(' · ')+(p.ket?'<div class="mu">Ket: '+esc(p.ket)+'</div>':'')+(p.foto?'<div><img src="'+p.foto+'" style="height:80px;border-radius:6px;margin-top:4px"></div>':'')+'</div>')});
 if(ph.length){any=1;h+='<details style="border-top:1px solid var(--br);padding:8px 0"><summary><b>'+se.blok+'</b> · '+fd(se.tgl)+' · Nstd: C '+c.C+' · G '+c.G+' · P '+c.P+'</summary>'+ph.join('')+'</details>'}});
 return h+(any?'':'<p class="mu">Tidak ada pokok Nstd pada periode ini.</p>')+'</div>'}
-var om=12,oy=2026,oa='';
+var oy=+per(iso(new Date())).slice(0,4),om=+per(iso(new Date())).slice(5),oa='';
 function vOutAll(h,afs,MN,a,b){var pk=oy+'-'+('0'+om).slice(-2),srt=function(x,y){return x.localeCompare(y,undefined,{numeric:true})},al=afs.slice().sort(srt),rows=[],tot=0,kbs=[],lt=null;
 al.forEach(function(af){var m=kbMap(af,pk);Object.keys(m).sort(srt).forEach(function(k){tot++;var x=m[k],s=kbSt(af,pk,k,x);if(s.st!='Disetujui')return;x.afd=af;rows.push(x);if(kbs.indexOf(s.kb)<0)kbs.push(s.kb);if(!lt||s.ts>lt.ts)lt=s})});
 h+='<p class="mu">BNA1 · Semua afdeling ('+al.join(', ')+') · Periode '+MN[om-1]+' '+oy+' ('+fd(a)+' s/d '+fd(b)+')</p>';
@@ -531,13 +531,14 @@ h+='<div class="wrap"><table><tr><th rowspan="2">Afdeling</th><th rowspan="2">Bl
 rows.forEach(function(x){var r=x.r;h+='<tr><td>'+x.afd+'</td><td><b>'+x.blok+'</b></td><td>'+fd(x.tgl)+'</td><td>'+r.n+'</td><td>'+r.sC+'</td><td>'+r.sG+'</td><td>'+r.sP+'</td>'+K.map(function(q){return '<td class="g-'+r['g'+q]+'"><b>'+r['g'+q]+' ('+Math.round(r['p'+q])+'%)</b></td>'}).join('')+'<td class="g-'+r.blok+'"><b>'+r.blok+'</b></td><td>'+pup(r.pupuk)+'</td></tr>'});
 LO={all:1,afd:'Semua_Afdeling',afl:al,lab:MN[om-1]+' '+oy,a:a,b:b,list:rows,tot:tot,kb:kbs.join(', '),kat:lt?lt.kat:''};
 return h+'</table></div><div style="margin-top:10px">'+btns(rows.length)+'</div></div>'}
+function perPil(){var o=allPer(),c=per(iso(new Date())),y=+c.slice(0,4),m=+c.slice(5);for(var i=0;i<12;i++){var k=y+'-'+('0'+m).slice(-2);if(o.indexOf(k)<0)o.push(k);if(!--m){m=12;y--}}var s=oy+'-'+('0'+om).slice(-2);if(o.indexOf(s)<0)o.push(s);return o.sort().reverse()}
 function vOutput(){var kb=ACC[db.auth]&&ACC[db.auth].role=='kabun',afs=[];db.sessions.forEach(function(s){if(afs.indexOf(s.afd)<0&&wil().indexOf(s.afd)>=0)afs.push(s.afd)});if(!oa||(afs.indexOf(oa)<0&&!(kb&&oa=='*'&&afs.length)))oa=afs[0]||'';
 var MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 var ps=new Date(oy,om-2,21),pe=new Date(oy,om-1,20),iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
 var a=iso(ps),b=iso(pe),m={};
 var g={};db.sessions.filter(function(s){return s.afd==oa&&s.tgl>=a&&s.tgl<=b}).forEach(function(s){var q=s.blok+'|'+s.tgl;if(!g[q])g[q]={blok:s.blok,tgl:s.tgl,afd:s.afd,paths:[]};g[q].paths=g[q].paths.concat(s.paths)});Object.keys(g).forEach(function(q){var x=g[q];if(!m[x.blok]||m[x.blok].tgl<=x.tgl)m[x.blok]=x});
 var bl=Object.keys(m).sort(function(x,y){return x.localeCompare(y,undefined,{numeric:true})});
-var h='<div class="card"><h2>Data verifikasi kelas blok</h2><div class="row"><select onchange="oa=this.value;draw()">'+(kb&&afs.length?'<option value="*" '+(oa=='*'?'selected':'')+'>Semua afdeling</option>':'')+afs.map(function(x){return '<option '+(x==oa?'selected':'')+'>'+x+'</option>'}).join('')+'</select><select onchange="om=+this.value;draw()">'+MN.map(function(x,i){return '<option value="'+(i+1)+'" '+(om==i+1?'selected':'')+'>'+x+'</option>'}).join('')+'</select></div>';
+var h='<div class="card"><h2>Data verifikasi kelas blok</h2><div class="row"><select onchange="oa=this.value;draw()">'+(kb&&afs.length?'<option value="*" '+(oa=='*'?'selected':'')+'>Semua afdeling</option>':'')+afs.map(function(x){return '<option '+(x==oa?'selected':'')+'>'+x+'</option>'}).join('')+'</select><select onchange="var q=this.value.split(\'-\');oy=+q[0];om=+q[1];draw()">'+perPil().map(function(k){return '<option value="'+k+'" '+(k==oy+'-'+('0'+om).slice(-2)?'selected':'')+'>'+plab(k)+'</option>'}).join('')+'</select></div>';
 if(kb&&oa=='*')return vOutAll(h,afs,MN,a,b);h+='<p class="mu">BNA1 · '+oa+' · Periode '+MN[om-1]+' '+oy+' ('+fd(a)+' s/d '+fd(b)+')</p>';
 if(!bl.length)return h+'<p class="mu">Tidak ada data pada periode ini.</p></div>';var kb=ACC[db.auth]&&ACC[db.auth].role=='kabun',AP=apr(),st={},okl=[];SG={};
 bl.forEach(function(k){var r=stats(m[k]),sg=k+':'+r.n+':'+r.sC+'/'+r.sG+'/'+r.sP,q=akey()+'|'+k,x=AP[q];SG[k]=sg;if(!x||((x.st=='Dikembalikan'||x.st=='Disetujui')&&x.sig!=sg)){x=AP[q]={st:'Menunggu'};save()}st[k]=x;if(x.st=='Disetujui')okl.push(k)});
