@@ -440,7 +440,7 @@ function delf(){var p=cur.paths[pi];delete p.foto;delete p.fpath;save();draw()}
 function foto(el){var f=el.files&&el.files[0];if(!f)return;var q=cur.paths[pi],r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=640,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);q.foto=c.toDataURL('image/jpeg',0.6);delete q.fpath;if(!save()){delete q.foto;alert('Penyimpanan penuh, foto tidak tersimpan.')}draw()};im.src=r.result};r.readAsDataURL(f)}
 function pup(g){return g=='-'?'-':g=='C'?'<b class="g-C">Tidak Boleh Dipupuk</b>':'<b class="g-A">Boleh Dipupuk</b>'}
 var fa='',fp='',BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-function per(t){var a=t.split('-'),y=+a[0],m=+a[1];if(+a[2]>=21){m++;if(m>12){m=1;y++}}return y+'-'+('0'+m).slice(-2)}
+function per(t){var a=t.split('-'),y=+a[0],m=+a[1],d=+a[2];if(d>=(m==12?16:21)){m++;if(m>12){m=1;y++}}return y+'-'+('0'+m).slice(-2)}
 function plab(k){var a=k.split('-');return BLN[+a[1]-1]+' '+a[0]}
 function grup(af,pk){var g={},o=[];db.sessions.forEach(function(s){if(s.afd!=af||per(s.tgl)!=pk)return;var k=s.blok+'|'+s.tgl;if(!g[k]){g[k]={k:k,blok:s.blok,tgl:s.tgl,afd:s.afd,pt:s.pt,verif:s.verif,paths:[]};o.push(g[k])}g[k].paths=g[k].paths.concat(s.paths)});return o}
 function npk(g){var n=0;g.paths.forEach(function(p){n+=pts(p).length});return n}
@@ -534,7 +534,7 @@ return h+'</table></div><div style="margin-top:10px">'+btns(rows.length)+'</div>
 function perPil(){var o=allPer(),c=per(iso(new Date())),y=+c.slice(0,4),m=+c.slice(5);for(var i=0;i<12;i++){var k=y+'-'+('0'+m).slice(-2);if(o.indexOf(k)<0)o.push(k);if(!--m){m=12;y--}}var s=oy+'-'+('0'+om).slice(-2);if(o.indexOf(s)<0)o.push(s);return o.sort().reverse()}
 function vOutput(){var kb=ACC[db.auth]&&ACC[db.auth].role=='kabun',afs=[];db.sessions.forEach(function(s){if(afs.indexOf(s.afd)<0&&wil().indexOf(s.afd)>=0)afs.push(s.afd)});if(!oa||(afs.indexOf(oa)<0&&!(kb&&oa=='*'&&afs.length)))oa=afs[0]||'';
 var MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-var ps=new Date(oy,om-2,21),pe=new Date(oy,om-1,20),iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+var ps=new Date(oy,om-2,om==1?16:21),pe=new Date(oy,om-1,om==12?15:20),iso=function(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
 var a=iso(ps),b=iso(pe),m={};
 var g={};db.sessions.filter(function(s){return s.afd==oa&&s.tgl>=a&&s.tgl<=b}).forEach(function(s){var q=s.blok+'|'+s.tgl;if(!g[q])g[q]={blok:s.blok,tgl:s.tgl,afd:s.afd,paths:[]};g[q].paths=g[q].paths.concat(s.paths)});Object.keys(g).forEach(function(q){var x=g[q];if(!m[x.blok]||m[x.blok].tgl<=x.tgl)m[x.blok]=x});
 var bl=Object.keys(m).sort(function(x,y){return x.localeCompare(y,undefined,{numeric:true})});
